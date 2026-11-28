@@ -4,525 +4,333 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DJRAVOX | مرجع ریمیکس</title>
-<meta name="description" content="DJRAVOX مرجع دانلود ریمیکس، موزیک و انتشار آثار ریمیکسرها">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<title>DJRAVOX | مرجع ریمیکس و موزیک</title>
+<meta name="description" content="مرجع تخصصی ریمیکس و موزیک، دانلود جدیدترین ریمیکس ها">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 *{box-sizing:border-box}
-:root{
- --red:#ff101b;
- --bg:#050505;
- --panel:#101010;
- --border:#681414;
- --text:#f4f4f4;
- --muted:#999;
-}
-body{
- margin:0;
- background:#050505;
- color:var(--text);
- font-family:Vazirmatn,Tahoma,sans-serif;
-}
-a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer}
-img{display:block;max-width:100%}
+html{scroll-behavior:smooth}
+body{margin:0;background:#050505;color:#f5f5f5;font-family:Vazirmatn,Tahoma,sans-serif}
+a{text-decoration:none;color:inherit}
+button,input{font-family:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+:root{--red:#f10b16;--border:#541414;--panel:#0b0b0b}
+.container{width:100%;max-width:1600px;margin:auto}
 
-/* HEADER */
+/* TOP */
 .top{
- height:53px;
- background:#080808;
- border-bottom:1px solid #8b1111;
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:0 22px;
+ height:52px;padding:0 20px;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #6b1414;
+ background:linear-gradient(90deg,#050505,#170606,#050505);
 }
-.welcome{
- font-size:14px;
- font-weight:bold;
-}
-.wave{color:red;font-size:30px}
-.login{font-size:13px;font-weight:bold}
+.top-right{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700}
+.wave{font-size:30px;color:#ff1010;letter-spacing:-5px}
+.top-left{font-size:13px;font-weight:700}
 
-/* NAV */
-.nav{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- padding:9px 20px;
- border-bottom:1px solid #421111;
- background:#080808;
+/* MENU */
+.menu{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+ border-bottom:1px solid #451313;background:#090909;
+ padding:5px 10px;gap:4px;
 }
-.nav a{
- padding:10px 14px;
- font-size:14px;
- font-weight:bold;
- white-space:nowrap;
+.menu a{
+ padding:11px 17px;border-radius:10px;font-size:13px;font-weight:700;
+ transition:.2s;white-space:nowrap;
 }
-.nav a.active,.nav a:hover{
- background:#e60012;
- border-radius:12px;
- box-shadow:0 0 15px #f00;
-}
+.menu a:hover,.menu a.active{background:#e50914;box-shadow:0 0 15px #e5091440}
 
 /* HERO */
 .hero{
- min-height:310px;
+ min-height:340px;position:relative;overflow:hidden;
  background:
- linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.85)),
- url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1800&q=85');
- background-position:center;
- background-size:cover;
- position:relative;
- display:flex;
- align-items:center;
- justify-content:center;
- border-bottom:2px solid #a00000;
- overflow:hidden;
+ linear-gradient(90deg,#00000010,#00000055,#000000d9),
+ url('https://images.unsplash.com/photo-1571266028243-d220c9b3b0f8?auto=format&fit=crop&w=2000&q=85');
+ background-position:center 45%;background-size:cover;
+ border-bottom:2px solid #9b1111;
 }
 .hero:after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(0deg,#050505 0%,transparent 35%,transparent 70%,#05050550);
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#050505 0%,transparent 25%,transparent 80%,#05050570);
+ pointer-events:none;
 }
-.hero-content{
- position:relative;
- z-index:2;
- text-align:center;
+.hero-inner{
+ position:relative;z-index:2;min-height:340px;
+ display:flex;align-items:center;justify-content:center;
  padding:25px;
 }
+.hero-content{text-align:center;width:100%;max-width:900px}
+.crown{color:red;font-size:45px;margin-bottom:-15px}
 .logo{
- font-family:Arial,sans-serif;
- font-weight:900;
- font-style:italic;
- font-size:clamp(55px,9vw,115px);
- letter-spacing:-5px;
- text-shadow:0 5px 25px #000;
+ font-family:Arial,sans-serif;font-style:italic;font-weight:900;
+ font-size:clamp(60px,10vw,130px);letter-spacing:-6px;
+ direction:ltr;line-height:1.15;text-shadow:0 0 25px #ff000035;
 }
-.logo span{color:red}
-.hero h1{
- font-size:clamp(19px,3vw,34px);
- margin:0;
- font-weight:900;
-}
-.hero p{
- color:#ddd;
- font-size:17px;
- margin:14px 0;
-}
-.hero p span{color:red;font-weight:bold}
-.hero .crown{color:red;font-size:42px}
+.logo .white{color:white}
+.logo .red{color:#f20}
+.hero h1{font-size:clamp(20px,3vw,34px);font-weight:900;margin:5px 0}
+.hero-sub{font-size:clamp(13px,2vw,20px);color:#ddd;margin-top:12px}
+.hero-sub span{color:#ff2929;font-weight:800}
 
 /* SEARCH */
-.search-wrap{
- max-width:700px;
- width:90%;
- margin:-24px auto 15px;
- position:relative;
- z-index:5;
-}
+.search-area{position:relative;z-index:5;margin-top:-30px;padding:0 15px}
 .search{
- display:flex;
- align-items:center;
- border:2px solid #b20b14;
- background:#080808;
- border-radius:50px;
- padding:10px 18px;
- box-shadow:0 0 15px #420000;
+ max-width:750px;margin:auto;height:52px;
+ display:flex;align-items:center;gap:10px;
+ background:#080808;border:2px solid #b20e16;border-radius:40px;
+ box-shadow:0 0 15px #c00a0a30;padding:0 18px;
 }
-.search input{
- width:100%;
- background:none;
- border:none;
- outline:none;
- color:white;
- font-family:inherit;
- font-size:14px;
- padding:5px;
-}
-.search button{
- background:none;
- color:white;
- border:none;
- font-size:20px;
-}
+.search button{background:none;border:0;color:white;font-size:22px}
+.search input{flex:1;background:none;border:0;outline:0;color:white;font-size:14px}
+.search input::placeholder{color:#888}
 
-/* MAIN */
+/* PAGE LAYOUT */
 .layout{
- max-width:1500px;
- width:98%;
- margin:10px auto;
- display:grid;
- grid-template-columns:minmax(0,1fr) 240px;
- gap:14px;
+ display:grid;grid-template-columns:minmax(0,1fr) 235px;
+ gap:13px;padding:0 14px;margin:15px auto;
+ max-width:1600px;width:100%;
 }
-.main-column{min-width:0}
+.main{min-width:0}
 .section{
- background:#0b0b0b;
- border:1px solid #571111;
- border-radius:16px;
- padding:12px;
- margin-bottom:12px;
- box-shadow:0 0 12px #100000;
+ background:linear-gradient(145deg,#0c0c0c,#070707);
+ border:1px solid #511313;border-radius:15px;padding:13px;
+ margin-bottom:13px;box-shadow:0 0 12px #f0000008;
 }
-.section-head{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
- margin-bottom:12px;
+.section-header{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:12px;
 }
-.section-head h2{
- font-size:19px;
- margin:0;
-}
-.section-head .symbol{color:red}
-.more{
- background:#d9000b;
- color:white;
- padding:7px 14px;
- border-radius:10px;
- font-size:13px;
- font-weight:bold;
+.section-header h2{margin:0;font-size:19px;font-weight:900}
+.red-icon{color:red}
+.see-all{
+ background:linear-gradient(135deg,#ed1717,#b60000);
+ color:white;padding:8px 13px;border-radius:9px;
+ font-size:12px;font-weight:800;white-space:nowrap;
 }
 
-/* REMIX CARDS */
-.remix-grid{
- display:grid;
- grid-template-columns:repeat(4,minmax(0,1fr));
- gap:12px;
+/* MUSIC */
+.music-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.music-card{
+ overflow:hidden;border:1px solid #511616;border-radius:12px;
+ background:#080808;transition:.2s;
 }
-.remix-card{
- border:1px solid #541616;
- border-radius:13px;
- overflow:hidden;
- background:#080808;
- transition:.2s;
-}
-.remix-card:hover{
- transform:translateY(-3px);
- border-color:red;
- box-shadow:0 0 15px #300000;
-}
-.cover{
- position:relative;
- aspect-ratio:3/3.5;
- overflow:hidden;
-}
-.cover img{
- width:100%;
- height:100%;
- object-fit:cover;
-}
+.music-card:hover{border-color:red;transform:translateY(-3px);box-shadow:0 0 12px #ff000020}
+.cover{aspect-ratio:3/3.35;position:relative;overflow:hidden}
+.cover img{transition:.3s}
+.music-card:hover .cover img{transform:scale(1.04)}
 .play{
- position:absolute;
- top:50%;
- left:50%;
- transform:translate(-50%,-50%);
- width:50px;
- height:50px;
- display:flex;
- align-items:center;
- justify-content:center;
- border:2px solid white;
- border-radius:50%;
- background:#0009;
- font-size:22px;
+ width:49px;height:49px;position:absolute;left:50%;top:50%;
+ transform:translate(-50%,-50%);border-radius:50%;
+ border:2px solid white;background:#0009;
+ display:flex;align-items:center;justify-content:center;font-size:20px;
 }
-.card-info{
- text-align:center;
- padding:8px;
-}
-.card-info h3{
- font-size:14px;
- margin:2px 0 4px;
-}
-.card-info .artist{
- font-size:12px;
- color:#aaa;
-}
-.stats{
- display:flex;
- justify-content:space-around;
- align-items:center;
- color:#aaa;
- font-size:12px;
- margin-top:8px;
-}
+.music-info{text-align:center;padding:9px 5px 11px}
+.music-info h3{margin:0;font-size:13px;font-weight:800}
+.artist-label{font-size:12px;color:#aaa;margin-top:4px;direction:ltr}
+.stats{display:flex;justify-content:space-around;color:#bbb;font-size:11px;margin-top:9px}
 
-/* REMIXERS */
-.artist-grid{
- display:grid;
- grid-template-columns:repeat(5,minmax(0,1fr));
- gap:10px;
+/* REMIXER */
+.remixer-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.remixer{
+ position:relative;overflow:hidden;border:1px solid #641616;
+ border-radius:12px;background:#090909;
 }
-.artist-card{
- position:relative;
- border:1px solid #7a1919;
- border-radius:12px;
- overflow:hidden;
- background:#111;
-}
-.artist-card img{
- width:100%;
- aspect-ratio:3/3.5;
- object-fit:cover;
- transition:.3s;
-}
-.artist-card:hover img{transform:scale(1.05)}
-.artist-name{
- position:absolute;
- bottom:0;
- left:0;
- right:0;
- text-align:center;
- padding:12px 4px 9px;
- font-weight:900;
- font-size:14px;
- background:linear-gradient(transparent,#000 50%);
+.remixer img{aspect-ratio:3/3.3;transition:.3s}
+.remixer:hover img{transform:scale(1.04)}
+.remixer-name{
+ position:absolute;bottom:0;left:0;right:0;
+ text-align:center;padding:20px 4px 10px;
+ background:linear-gradient(transparent,#000);
+ font-size:14px;font-weight:900;direction:ltr;
 }
 
 /* SIDEBAR */
 .sidebar{min-width:0}
-.sidebox{
- background:#0b0b0b;
- border:1px solid #671111;
- border-radius:15px;
- padding:10px;
- margin-bottom:12px;
- box-shadow:0 0 10px #160000;
+.side-section{
+ background:#0a0a0a;border:1px solid #571414;border-radius:14px;
+ padding:10px;margin-bottom:12px;
 }
-.side-title{
- font-size:16px;
- font-weight:900;
- text-align:center;
- padding:6px;
- margin-bottom:8px;
+.side-title{text-align:center;font-size:16px;font-weight:900;margin:7px 0 12px}
+.quick-link{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:10px;border-radius:9px;margin-bottom:5px;
+ background:linear-gradient(145deg,#1c1c1c,#101010);
+ border:1px solid #282828;font-size:13px;font-weight:700;
+ transition:.2s;
 }
-.quick a{
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:linear-gradient(#1b1b1b,#101010);
- border:1px solid #282828;
- border-radius:10px;
- margin-bottom:5px;
- padding:10px;
- font-size:13px;
- font-weight:bold;
-}
-.quick a:hover{
- border-color:red;
- background:#250707;
-}
-.quick .ico{font-size:19px}
+.quick-link:hover{border-color:#e11;background:#200808}
+.quick-icon{font-size:19px}
 .social{
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:10px;
- margin-bottom:7px;
- border-radius:13px;
- font-weight:bold;
+ display:flex;align-items:center;gap:12px;
+ border-radius:12px;padding:10px;margin-bottom:8px;font-weight:800;
  font-size:13px;
 }
-.telegram{background:linear-gradient(110deg,#159bdf,#07549c)}
-.instagram{background:linear-gradient(110deg,#ffb000,#e90082,#6b16b8)}
-.social small{display:block;font-weight:400}
+.social small{display:block;font-weight:400;margin-top:3px}
+.telegram{background:linear-gradient(110deg,#159bd9,#0758a0)}
+.instagram{background:linear-gradient(110deg,#ffb000,#e8007c,#7412b7)}
+.social-icon{font-size:30px}
 .upload{text-align:center}
-.upload .cloud{font-size:40px;color:red}
-.upload h3{margin:0 0 8px;font-size:17px}
+.upload-icon{font-size:43px;color:#ff1616}
+.upload h3{font-size:17px;margin:5px 0}
 .upload p{font-size:12px;color:#ccc;line-height:2}
 .upload button{
- width:100%;
- border:none;
- background:red;
- color:white;
- padding:10px;
- border-radius:10px;
- font-weight:bold;
+ width:100%;border:0;background:#ed1010;color:white;
+ border-radius:9px;padding:10px;font-weight:900;
 }
 
 /* FOOTER */
 .footer{
- border-top:3px solid red;
- background:#080808;
- padding:25px 20px 10px;
- margin-top:20px;
+ background:#080808;border-top:3px solid red;margin-top:20px;padding:22px 18px 0;
 }
 .footer-grid{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:20px;
- text-align:center;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ max-width:1500px;margin:auto;text-align:center;
 }
-.footer-col{
- padding:10px;
- border-left:1px solid #333;
-}
+.footer-col{padding:10px 20px;border-left:1px solid #333}
 .footer-col:last-child{border:0}
 .footer h3{font-size:15px}
-.footer p{
- color:#aaa;
- font-size:12px;
- line-height:2.2;
-}
-.footer-logo{
- font-size:35px;
- font-weight:900;
- font-style:italic;
-}
+.footer p{font-size:12px;color:#bbb;line-height:2}
+.footer-logo{font-size:40px;font-weight:900;font-style:italic;direction:ltr}
 .footer-logo span{color:red}
-.footer-social{
- font-size:30px;
-}
-.bottom{
- border-top:1px solid #641111;
- padding:12px;
- margin-top:20px;
- display:flex;
- justify-content:space-between;
- font-size:12px;
- color:#aaa;
+.footer-social{font-size:35px}
+.footer-bottom{
+ border-top:1px solid #631313;margin-top:18px;padding:12px 10px;
+ display:flex;justify-content:space-between;gap:10px;
+ color:#aaa;font-size:12px;
 }
 
-/* RESPONSIVE */
-@media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .sidebar{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- }
- .hero{min-height:260px}
- .nav{overflow-x:auto;justify-content:flex-start}
- .nav a{font-size:12px;padding:8px}
+/* MOBILE */
+@media(max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr) 220px}
+ .menu{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
+ .menu a{padding:9px 12px;font-size:12px}
 }
-@media(max-width:550px){
+@media(max-width:680px){
+ .layout{display:flex;flex-direction:column;padding:0 8px}
+ .main{width:100%}
+ .sidebar{width:100%}
+ .hero,.hero-inner{min-height:240px}
+ .logo{font-size:65px;letter-spacing:-4px}
+ .hero h1{font-size:20px}
+ .hero-sub{font-size:13px}
  .top{padding:0 10px}
- .welcome{font-size:11px}
- .login{font-size:11px}
- .hero{min-height:220px}
- .hero p{font-size:13px}
- .logo{font-size:58px;letter-spacing:-3px}
- .layout{width:96%}
- .section{padding:8px}
- .section-head h2{font-size:15px}
- .more{font-size:11px;padding:6px 9px}
- .remix-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .artist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .artist-card:last-child:nth-child(odd){grid-column:auto}
- .card-info h3{font-size:12px}
+ .top-right{font-size:11px;gap:8px}
+ .top-left{font-size:11px}
+ .menu a{font-size:11px;padding:9px}
+ .section{padding:9px}
+ .section-header h2{font-size:15px}
+ .see-all{font-size:11px;padding:7px 9px}
+ .music-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .remixer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .music-info h3{font-size:12px}
  .stats{font-size:10px}
- .sidebar{grid-template-columns:1fr}
+ .sidebar{display:flex;flex-direction:column}
  .footer-grid{grid-template-columns:1fr}
- .footer-col{border-left:none;border-bottom:1px solid #333}
- .bottom{flex-direction:column;text-align:center;gap:8px}
+ .footer-col{border-left:0;border-bottom:1px solid #333}
+ .footer-bottom{flex-direction:column;text-align:center}
 }
 </style>
 </head>
 
 <body>
 
-<!-- TOP -->
-<header class="top">
- <div class="welcome">
-  <span class="wave">〽</span>
-  به بزرگترین مرجع ریمیکس و موزیک خوش آمدید!
+<!-- نوار بالایی -->
+<div class="top">
+ <div class="top-right">
+  <span class="wave">〽〽</span>
+  <span>به بزرگترین مرجع ریمیکس و موزیک خوش آمدید!</span>
  </div>
- <a class="login" href="#">👤 ورود / ثبت نام</a>
-</header>
+ <a href="#" class="top-left">👤 ورود / ثبت نام</a>
+</div>
 
-<!-- NAVIGATION -->
-<nav class="nav">
- <a class="active" href="#">🏠 خانه</a>
- <a href="#remixes">🎵 آهنگ‌ها</a>
- <a href="#artists">🎧 ریمیکسرها</a>
+<!-- منو -->
+<nav class="menu">
+ <a href="#" class="active">🏠 خانه</a>
+ <a href="#songs">🎵 آهنگ‌ها</a>
+ <a href="#remixers">🎧 ریمیکسرها</a>
  <a href="#upload">⭐ سفارش انتشار ریمیکس</a>
  <a href="#ads">📢 تبلیغات</a>
  <a href="#about">ℹ️ درباره ما</a>
  <a href="#contact">✉️ تماس با ما</a>
 </nav>
 
-<!-- HERO -->
+<!-- بنر -->
 <section class="hero">
- <div class="hero-content">
-  <div class="crown">♛</div>
-  <div class="logo">DJ<span>RAVOX</span></div>
-  <h1>مرجع تخصصی ریمیکس و موزیک</h1>
-  <p>دانلود <span>با کیفیت</span> | <span>پخش آنلاین</span> | جدیدترین ریمیکس‌ها</p>
+ <div class="hero-inner">
+  <div class="hero-content">
+   <div class="crown">♛</div>
+   <div class="logo"><span class="white">DJ</span><span class="red">RAVOX</span></div>
+   <h1>مرجع تخصصی ریمیکس و موزیک</h1>
+   <div class="hero-sub">دانلود <span>با کیفیت</span> | <span>پخش آنلاین</span> | جدیدترین ریمیکس‌ها</div>
+  </div>
  </div>
 </section>
 
-<!-- SEARCH -->
-<div class="search-wrap">
+<!-- جستجو -->
+<div class="search-area">
  <div class="search">
-  <button type="button">⌕</button>
-  <input id="searchInput" type="search" placeholder="جستجو در آهنگ‌ها و ریمیکس‌ها...">
+  <button type="button" aria-label="جستجو">⌕</button>
+  <input type="search" id="search" placeholder="جستجو در آهنگ‌ها و ریمیکس‌ها...">
  </div>
 </div>
 
-<!-- CONTENT -->
 <div class="layout">
 
- <main class="main-column">
+ <main class="main">
 
-  <!-- LATEST REMIXES -->
-  <section class="section" id="remixes">
-   <div class="section-head">
+  <!-- جدیدترین ریمیکس -->
+  <section class="section" id="songs">
+   <div class="section-header">
     <h2>🔥 جدیدترین ریمیکس‌ها</h2>
-    <a class="more" href="#">❯ مشاهده همه</a>
+    <a class="see-all" href="#songs">❯ مشاهده همه</a>
    </div>
 
-   <div class="remix-grid">
+   <div class="music-grid">
 
-    <article class="remix-card searchable">
+    <article class="music-card searchable">
      <div class="cover">
-      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&q=80" alt="ریمیکس عاشقانه">
-      <div class="play">▶</div>
+      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85" alt="ریمیکس عاشقانه">
+      <span class="play">▶</span>
      </div>
-     <div class="card-info">
+     <div class="music-info">
       <h3>ریمیکس عاشقانه Top</h3>
-      <div class="artist">DJRAVOX</div>
+      <div class="artist-label">DJRAVOX</div>
       <div class="stats"><span>🎧 12.5K</span><span>⬇ 3.2K</span></div>
      </div>
     </article>
 
-    <article class="remix-card searchable">
+    <article class="music-card searchable">
      <div class="cover">
-      <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=500&q=80" alt="ریمیکس دنس">
-      <div class="play">▶</div>
+      <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=600&q=85" alt="ریمیکس دنس">
+      <span class="play">▶</span>
      </div>
-     <div class="card-info">
-      <h3>ریمیکس دنس لو فِم</h3>
-      <div class="artist">DJRAVOX</div>
+     <div class="music-info">
+      <h3>ریمیکس دنس جدید</h3>
+      <div class="artist-label">DJRAVOX</div>
       <div class="stats"><span>🎧 28.7K</span><span>⬇ 6.8K</span></div>
      </div>
     </article>
 
-    <article class="remix-card searchable">
+    <article class="music-card searchable">
      <div class="cover">
-      <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=500&q=80" alt="ریمیکس جدید">
-      <div class="play">▶</div>
+      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=85" alt="ریمیکس جدید">
+      <span class="play">▶</span>
      </div>
-     <div class="card-info">
+     <div class="music-info">
       <h3>ریمیکس آهنگ جدید</h3>
-      <div class="artist">DJRAVOX</div>
+      <div class="artist-label">DJRAVOX</div>
       <div class="stats"><span>🎧 41.2K</span><span>⬇ 9.1K</span></div>
      </div>
     </article>
 
-    <article class="remix-card searchable">
+    <article class="music-card searchable">
      <div class="cover">
-      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=500&q=80" alt="ریمیکس غمگین">
-      <div class="play">▶</div>
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=85" alt="ریمیکس غمگین">
+      <span class="play">▶</span>
      </div>
-     <div class="card-info">
+     <div class="music-info">
       <h3>ریمیکس غمگین</h3>
-      <div class="artist">DJRAVOX</div>
+      <div class="artist-label">DJRAVOX</div>
       <div class="stats"><span>🎧 37.6K</span><span>⬇ 7.4K</span></div>
      </div>
     </article>
@@ -530,38 +338,38 @@ img{display:block;max-width:100%}
    </div>
   </section>
 
-  <!-- FAMOUS REMIXERS -->
-  <section class="section" id="artists">
-   <div class="section-head">
+  <!-- ریمیکسر های معروف -->
+  <section class="section" id="remixers">
+   <div class="section-header">
     <h2>⭐ ریمیکسر های معروف</h2>
-    <a class="more" href="#">❯ مشاهده همه</a>
+    <a class="see-all" href="#remixers">❯ مشاهده همه</a>
    </div>
 
-   <div class="artist-grid">
+   <div class="remixer-grid">
 
-    <a class="artist-card searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=500&q=80" alt="DJ SOROUSH">
-     <div class="artist-name">DJ SOROUSH</div>
+    <a class="remixer searchable" href="#">
+     <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=600&q=85" alt="DJ SOROUSH">
+     <div class="remixer-name">DJ SOROUSH</div>
     </a>
 
-    <a class="artist-card searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&q=80" alt="DJ AMIR">
-     <div class="artist-name">DJ AMIR</div>
+    <a class="remixer searchable" href="#">
+     <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85" alt="DJ AMIR">
+     <div class="remixer-name">DJ AMIR</div>
     </a>
 
-    <a class="artist-card searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&q=80" alt="DJ MEHRAN">
-     <div class="artist-name">DJ MEHRAN</div>
+    <a class="remixer searchable" href="#">
+     <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85" alt="DJ MEHRAN">
+     <div class="remixer-name">DJ MEHRAN</div>
     </a>
 
-    <a class="artist-card searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="DJ ALI">
-     <div class="artist-name">DJ ALI</div>
+    <a class="remixer searchable" href="#">
+     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85" alt="DJ ALI">
+     <div class="remixer-name">DJ ALI</div>
     </a>
 
-    <a class="artist-card searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=500&q=80" alt="DJ PARSA">
-     <div class="artist-name">DJ PARSA</div>
+    <a class="remixer searchable" href="#">
+     <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=85" alt="DJ PARSA">
+     <div class="remixer-name">DJ PARSA</div>
     </a>
 
    </div>
@@ -569,48 +377,48 @@ img{display:block;max-width:100%}
 
  </main>
 
- <!-- SIDEBAR -->
+ <!-- ستون کناری -->
  <aside class="sidebar">
 
-  <section class="sidebox quick">
+  <section class="side-section">
    <div class="side-title">⚡ دسترسی سریع</div>
-   <a href="#remixes"><span>دانلود آهنگ‌ها</span><span class="ico">🎵</span></a>
-   <a href="#remixes"><span>دانلود ریمیکس</span><span class="ico">🎧</span></a>
-   <a href="#artists"><span>ریمیکسر های معروف</span><span class="ico">⭐</span></a>
-   <a href="#upload"><span>سفارش انتشار ریمیکس</span><span class="ico">☁️</span></a>
-   <a href="#ads"><span>تبلیغات در سایت</span><span class="ico">📢</span></a>
-   <a href="#admin"><span>پنل مدیریت</span><span class="ico">⚙️</span></a>
+   <a class="quick-link" href="#songs"><span>دانلود آهنگ‌ها</span><span class="quick-icon">🎵</span></a>
+   <a class="quick-link" href="#songs"><span>دانلود ریمیکس</span><span class="quick-icon">🎧</span></a>
+   <a class="quick-link" href="#remixers"><span>ریمیکسر های معروف</span><span class="quick-icon">⭐</span></a>
+   <a class="quick-link" href="#upload"><span>سفارش انتشار ریمیکس</span><span class="quick-icon">☁️</span></a>
+   <a class="quick-link" href="#ads"><span>تبلیغات در سایت</span><span class="quick-icon">📢</span></a>
+   <a class="quick-link" href="#admin"><span>پنل مدیریت</span><span class="quick-icon">⚙️</span></a>
   </section>
 
   <a class="social telegram" href="https://t.me/">
-   <span>✈️</span>
+   <span class="social-icon">✈️</span>
    <span>کانال تلگرام<small>Join Channel</small></span>
   </a>
 
   <a class="social instagram" href="https://instagram.com/">
-   <span>📸</span>
+   <span class="social-icon">📸</span>
    <span>صفحه اینستاگرام<small>Follow Us</small></span>
   </a>
 
-  <section class="sidebox upload" id="upload">
-   <div class="cloud">☁️</div>
+  <section class="side-section upload" id="upload">
+   <div class="upload-icon">☁️</div>
    <h3>ارسال ریمیکس خودت</h3>
-   <p>می‌خواهی ریمیکس خودت رو در سایت منتشر کنی؟ همین حالا از طریق ثبت درخواست اقدام کن!</p>
-   <button onclick="alert('بخش سفارش انتشار به زودی فعال می‌شود')">❯ ثبت سفارش انتشار</button>
+   <p>می‌خواهی ریمیکس خودت رو در سایت منتشر کنی؟ همین حالا برای ثبت درخواست اقدام کن!</p>
+   <button onclick="alert('بخش ثبت سفارش در نسخه بعدی فعال خواهد شد')">❯ ثبت سفارش انتشار</button>
   </section>
 
  </aside>
 
 </div>
 
-<!-- FOOTER -->
+<!-- فوتر -->
 <footer class="footer">
  <div class="footer-grid">
 
   <div class="footer-col" id="about">
    <h3>درباره DJRAVOX</h3>
-   <p>DJRAVOX بزرگترین مرجع ریمیکس و موزیک در ایران، با هدف حمایت از هنرمندان و علاقه‌مندان موسیقی.</p>
-   <a class="more" href="#">بیشتر بخوانید ❯</a>
+   <p>DJRAVOX مرجع ریمیکس و موزیک ایران، با هدف حمایت از ریمیکسرها و علاقه‌مندان موسیقی.</p>
+   <a class="see-all" href="#about">بیشتر بخوانید ❯</a>
   </div>
 
   <div class="footer-col">
@@ -630,22 +438,22 @@ img{display:block;max-width:100%}
 
  </div>
 
- <div class="bottom">
+ <div class="footer-bottom">
   <span>❤️ تمام حقوق محفوظ است - 2026 - DJRAVOX</span>
   <span>با DJRAVOX همیشه به‌روز باش! 〽</span>
  </div>
 </footer>
 
 <script>
-const searchInput=document.getElementById('searchInput');
-searchInput.addEventListener('input',function(){
- const query=this.value.trim().toLowerCase();
- document.querySelectorAll('.searchable').forEach(item=>{
-  item.style.display=item.innerText.toLowerCase().includes(query)?'':'none';
+const input=document.getElementById('search');
+input.addEventListener('input',()=>{
+ const q=input.value.trim().toLowerCase();
+ document.querySelectorAll('.searchable').forEach(el=>{
+  el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';
  });
 });
 </script>
 
 </body>
-  </html>
-  
+ </html>
+ 
