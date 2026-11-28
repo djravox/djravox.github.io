@@ -1,410 +1,755 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080609">
-<meta name="description" content="DJRAVOX | دیجی راوکس، مرجع انتشار، پخش و دانلود ریمیکس">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="DJRAVOX | مرجع حرفه‌ای ریمیکس، موسیقی و هنرمندان">
 <title>DJRAVOX | دیجی راوکس</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
- --bg:#080609;
- --panel:#110d12;
- --red:#ff173b;
- --red2:#a90024;
- --white:#fff;
- --muted:#aaa0aa;
- --border:#491321;
+  --bg:#070707;
+  --panel:#101010;
+  --red:#ff1738;
+  --red2:#a90019;
+  --text:#f4f4f4;
+  --muted:#999;
+  --border:rgba(255,23,56,.35);
+  --glow:0 0 15px rgba(255,23,56,.18);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- background:
- radial-gradient(ellipse at 50% 0%,#390715 0%,transparent 40%),
- var(--bg);
- color:var(--white);
- font-family:'Vazirmatn',sans-serif;
- min-height:100vh;
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(150,0,20,.14),transparent 50%),
+    var(--bg);
+  color:var(--text);
+  font-family:'Vazirmatn',sans-serif;
 }
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer}
-.container{width:min(1400px,96%);margin:auto}
+a{color:inherit;text-decoration:none}
+button,input{font-family:inherit}
+button{cursor:pointer}
+.container{width:min(1400px,94%);margin:auto}
 header{
- position:sticky;top:0;z-index:20;
- background:#090609ed;
- border-bottom:1px solid #57101f;
- backdrop-filter:blur(15px);
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(5,5,5,.94);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid var(--border);
 }
-.topbar{
- min-height:82px;display:flex;
- align-items:center;justify-content:space-between;gap:15px
+.nav{
+  min-height:85px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
 }
-.logo{text-align:center;line-height:1}
-.crown{color:var(--red);font-size:25px;text-shadow:0 0 15px red}
-.logo-name{font-size:30px;font-weight:900;letter-spacing:-1px}
-.logo-name span{color:var(--red)}
-.logo small{display:block;color:#bbb;font-size:10px;letter-spacing:4px;margin-top:5px}
-nav{display:flex;gap:22px;font-size:13px}
-nav a:hover{color:var(--red)}
-.header-actions{display:flex;gap:8px}
+.logo{
+  text-align:center;
+  line-height:1;
+  white-space:nowrap;
+}
+.logo .crown{font-size:22px;color:var(--red)}
+.logo h1{
+  font-size:29px;
+  margin:3px 0;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo h1 span{color:var(--red)}
+.logo small{
+  color:#bbb;
+  font-size:9px;
+  letter-spacing:5px;
+}
+.navlinks{
+  display:flex;
+  gap:22px;
+  align-items:center;
+  font-size:13px;
+}
+.navlinks a:hover{color:var(--red)}
+.navtools{display:flex;gap:10px;align-items:center}
 .btn{
- border:1px solid #702033;
- background:#171017;color:white;
- padding:10px 16px;border-radius:11px;font-weight:700;
+  border:1px solid var(--border);
+  background:linear-gradient(135deg,#250008,#090909);
+  color:white;
+  padding:11px 17px;
+  border-radius:12px;
+  transition:.2s;
 }
-.btn-red{
- background:linear-gradient(120deg,#ff3150,#a90024);
- border:1px solid #ff647b;
- box-shadow:0 0 17px #ff173b44;
+.btn:hover{
+  box-shadow:0 0 18px rgba(255,23,56,.35);
+  border-color:var(--red);
 }
+.btn.primary{
+  background:linear-gradient(135deg,#ff1738,#870014);
+  border-color:#ff5269;
+  box-shadow:var(--glow);
+}
+.menuBtn{display:none}
 .hero{
- margin:20px 0 22px;
- min-height:350px;
- position:relative;overflow:hidden;
- border:1px solid #9e1731;border-radius:22px;
- background:
- radial-gradient(ellipse at 75% 50%,#8d1028 0%,transparent 35%),
- radial-gradient(ellipse at 20% 20%,#420817,transparent 45%),
- linear-gradient(110deg,#09070a,#210711,#080609);
- box-shadow:0 0 25px #e000302b,inset 0 0 35px #a000222b;
- display:flex;align-items:center;padding:35px;
+  margin-top:25px;
+  border:1px solid var(--border);
+  border-radius:22px;
+  overflow:hidden;
+  min-height:360px;
+  position:relative;
+  background:
+    radial-gradient(circle at 75% 40%,rgba(255,0,40,.22),transparent 25%),
+    radial-gradient(circle at 20% 80%,rgba(100,0,20,.2),transparent 35%),
+    linear-gradient(120deg,#080808,#160008,#080808);
+  box-shadow:var(--glow);
 }
 .hero:after{
- content:"♬";position:absolute;left:8%;top:0;
- font-size:260px;color:#ff1738;opacity:.08;
+  content:"";
+  position:absolute;
+  inset:0;
+  background:repeating-linear-gradient(
+    125deg,transparent 0 80px,
+    rgba(255,20,50,.025) 80px 82px
+  );
+  pointer-events:none;
 }
-.hero-content{position:relative;z-index:2;max-width:650px}
-.hero-label{color:#ff6277;font-size:12px;letter-spacing:2px}
-.hero h1{font-size:clamp(34px,5vw,58px);font-weight:900;margin:13px 0}
-.hero h1 span{color:var(--red);text-shadow:0 0 20px #ff123b}
-.hero p{color:#c5b7bf;margin-bottom:23px;line-height:2}
-.hero-orb{
- position:absolute;left:9%;top:50%;
- transform:translateY(-50%);
- width:235px;height:235px;border-radius:50%;
- border:2px solid #ff2745;
- box-shadow:0 0 30px #ff153e,inset 0 0 40px #ff153e55;
- display:flex;align-items:center;justify-content:center;
- color:#ff2847;font-size:100px;
- background:radial-gradient(circle,#3c0714,#080609 70%);
+.heroContent{
+  position:relative;
+  z-index:2;
+  padding:55px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+.heroText{max-width:680px}
+.heroText .eyebrow{
+  color:var(--red);
+  font-size:14px;
+  font-weight:700;
+}
+.heroText h2{
+  font-size:clamp(35px,6vw,65px);
+  margin:15px 0;
+  line-height:1.35;
+}
+.heroText h2 span{
+  color:var(--red);
+  text-shadow:0 0 20px rgba(255,0,40,.35);
+}
+.heroText p{
+  color:#bbb;
+  line-height:2;
+  max-width:550px;
+}
+.heroLogo{
+  font-size:clamp(70px,12vw,140px);
+  color:#fff;
+  text-shadow:0 0 30px rgba(255,0,40,.3);
+  opacity:.9;
+  text-align:center;
+}
+.heroLogo span{color:var(--red)}
+.heroLogo small{
+  display:block;
+  font-size:12px;
+  letter-spacing:7px;
+  color:#bbb;
+}
+.searchBox{
+  margin:25px auto 0;
+  max-width:750px;
+  display:flex;
+  background:#101010;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:6px;
+  box-shadow:var(--glow);
+}
+.searchBox input{
+  flex:1;
+  background:transparent;
+  color:white;
+  outline:none;
+  border:0;
+  padding:12px;
+  min-width:0;
+}
+.searchBox button{
+  background:var(--red);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:10px 20px;
 }
 .stats{
- display:grid;grid-template-columns:repeat(4,1fr);
- gap:13px;margin-bottom:25px
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:25px;
 }
 .stat{
- background:linear-gradient(145deg,#191019,#0b090d);
- border:1px solid #43101e;border-radius:15px;padding:17px;
- position:relative;overflow:hidden
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:20px;
+  text-align:center;
+  box-shadow:var(--glow);
 }
-.stat:after{
- content:"";position:absolute;bottom:0;right:0;
- height:3px;width:100%;
- background:linear-gradient(90deg,transparent,#ff1837,transparent)
+.stat .icon{font-size:25px;color:var(--red)}
+.stat strong{
+  display:block;
+  font-size:25px;
+  margin:7px 0;
 }
-.stat-icon{font-size:23px;color:#ff2949}
-.stat p{color:#bcb0b8;font-size:12px;margin:8px 0}
-.stat strong{font-size:24px;direction:ltr;display:block}
-.layout{
- display:grid;grid-template-columns:minmax(0,1fr) 285px;
- gap:17px;margin-bottom:30px
-}
+.stat span{font-size:12px;color:var(--muted)}
 .section{
- background:#0c090d;border:1px solid #38101b;
- border-radius:17px;padding:18px;margin-bottom:17px;
+  margin-top:40px;
 }
-.section-head{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:17px
+.sectionHead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+  gap:10px;
 }
-.section-head h2{font-size:17px}
-.section-head h2 span{color:var(--red)}
-.more{font-size:12px;color:#ff5269}
+.sectionHead h2{
+  font-size:21px;
+  margin:0;
+}
+.sectionHead h2 span{color:var(--red)}
+.sectionHead a{
+  color:var(--red);
+  font-size:13px;
+}
 .cards{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
- gap:12px
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
 }
-.remix-card{
- overflow:hidden;border-radius:13px;
- background:#121015;border:1px solid #38202b;
- transition:.25s
+.musicCard{
+  background:linear-gradient(160deg,#141414,#080808);
+  border:1px solid var(--border);
+  border-radius:17px;
+  overflow:hidden;
+  transition:.25s;
 }
-.remix-card:hover{
- transform:translateY(-4px);
- border-color:#ff2949;
- box-shadow:0 0 17px #ff17382c
+.musicCard:hover{
+  transform:translateY(-4px);
+  border-color:var(--red);
+  box-shadow:var(--glow);
 }
 .cover{
- aspect-ratio:1/1;position:relative;
- display:flex;align-items:center;justify-content:center;
- overflow:hidden;
- background:radial-gradient(circle at 50% 35%,#d81c39,#4b0618 48%,#080609 80%);
+  aspect-ratio:1/1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at center,rgba(255,0,40,.4),transparent 45%),
+    linear-gradient(135deg,#26000a,#080808,#17000a);
 }
-.cover.blue{background:radial-gradient(circle,#5427c8,#160a32 65%,#080609)}
-.cover.purple{background:radial-gradient(circle,#9227a8,#310b40 60%,#080609)}
-.cover.gold{background:radial-gradient(circle,#9c5420,#31140a 60%,#080609)}
-.cover .art{font-size:65px;filter:drop-shadow(0 0 15px #ff1837)}
-.top-tag{
- position:absolute;top:9px;right:9px;
- background:#f6bb28;color:#140b05;
- border-radius:20px;padding:3px 8px;font-size:10px
+.cover:nth-child(2){
+  background:radial-gradient(circle,#39006b,transparent 60%),#080808;
 }
-.cover-play{
- position:absolute;bottom:10px;left:10px;
- background:#f31335;color:white;
- width:37px;height:37px;border-radius:50%;
- border:1px solid white;font-size:16px;
+.cover:nth-child(3){
+  background:radial-gradient(circle,#690014,transparent 60%),#080808;
 }
-.card-info{padding:11px}
-.card-info h3{font-size:13px;margin-bottom:6px}
-.card-info .artist{font-size:11px;color:#ff5269}
-.card-meta{
- display:flex;justify-content:space-between;
- color:#aaa;font-size:10px;margin-top:12px
+.cover:nth-child(4){
+  background:radial-gradient(circle,#001d44,transparent 60%),#080808;
 }
-.side-box{
- background:linear-gradient(145deg,#1b0b12,#0b090d);
- border:1px solid #71162b;border-radius:16px;
- padding:18px;margin-bottom:15px;
- box-shadow:0 0 17px #e000251c
+.cover .coverLogo{
+  font-size:34px;
+  font-weight:900;
+  text-shadow:0 0 20px rgba(255,0,40,.5);
 }
-.side-box h3{font-size:16px;margin-bottom:12px}
-.price{
- font-size:35px;color:#ff2546;
- text-shadow:0 0 16px red;font-weight:900;
- text-align:center;margin:15px 0
+.cover .coverLogo span{color:var(--red)}
+.cover .play{
+  position:absolute;
+  bottom:15px;
+  right:15px;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  border:1px solid var(--red);
+  background:#170008;
+  color:white;
+  font-size:20px;
 }
-.price small{font-size:12px;color:#ddd}
-.side-box p{color:#bcb0b8;font-size:12px;line-height:2}
-.full{width:100%;text-align:center;display:block;margin-top:12px}
-.features{display:grid;gap:11px;margin-top:14px}
-.feature{font-size:12px;color:#ddd}
-.feature span{color:#ff3655;margin-left:7px}
-.social{display:flex;gap:10px;margin-top:14px}
-.social a{
- flex:1;text-align:center;padding:11px;
- border:1px solid #54202c;border-radius:10px;
- color:#eee;font-size:12px
+.cardBody{padding:15px}
+.cardBody h3{
+  font-size:15px;
+  margin:0 0 8px;
 }
-.social a:hover{border-color:var(--red);color:var(--red)}
+.cardBody p{
+  color:var(--red);
+  font-size:12px;
+  margin:0 0 15px;
+}
+.cardStats{
+  display:flex;
+  justify-content:space-between;
+  color:#aaa;
+  font-size:12px;
+}
+.artistGrid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+}
+.artist{
+  text-align:center;
+  padding:20px 10px;
+  background:#101010;
+  border:1px solid var(--border);
+  border-radius:16px;
+}
+.artistAvatar{
+  width:85px;
+  height:85px;
+  margin:auto;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle,#39000a,#080808);
+  border:2px solid var(--red);
+  box-shadow:var(--glow);
+  font-size:28px;
+}
+.artist h3{font-size:14px;margin:12px 0 5px}
+.artist p{font-size:11px;color:#999;margin:0}
+.feature{
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:20px;
+}
+.featureBox{
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:linear-gradient(140deg,#160006,#090909);
+  padding:28px;
+  box-shadow:var(--glow);
+}
+.featureBox h2{margin-top:0}
+.featureBox p{color:#aaa;line-height:2}
+.featureBox ul{
+  list-style:none;
+  padding:0;
+  line-height:2.6;
+}
+.featureBox li:before{
+  content:"✓ ";
+  color:var(--red);
+}
+.featureBox .btn{margin-top:10px}
+.socials{
+  display:flex;
+  gap:12px;
+  margin-top:20px;
+}
+.socials a{
+  display:grid;
+  place-items:center;
+  width:45px;height:45px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#111;
+}
+.socials a:hover{color:var(--red)}
 footer{
- border-top:1px solid #43101e;
- background:#090609;padding:28px 0;
- text-align:center;color:#aaa;font-size:12px;
+  border-top:1px solid var(--border);
+  margin-top:50px;
+  padding:30px 0;
+  background:#080808;
 }
-footer strong{color:#ff2949;font-size:20px;display:block;margin-bottom:8px}
-.mobile-menu{display:none}
-@media(max-width:850px){
- nav{display:none}
- .hero-orb{opacity:.18;left:-30px}
- .layout{grid-template-columns:1fr}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.footerContent{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  align-items:center;
+  flex-wrap:wrap;
 }
-@media(max-width:550px){
- .topbar{min-height:70px}
- .logo-name{font-size:24px}
- .header-actions .btn{padding:8px 10px;font-size:11px}
- .hero{min-height:290px;padding:23px}
- .hero h1{font-size:34px}
- .hero p{font-size:13px}
- .hero-orb{width:170px;height:170px;font-size:70px}
- .stats{grid-template-columns:repeat(2,1fr);gap:9px}
- .stat{padding:13px}
- .stat strong{font-size:20px}
- .section{padding:13px}
- .cards{gap:9px}
- .card-info{padding:9px}
- .card-info h3{font-size:12px}
- .side-box{padding:15px}
+footer p{font-size:12px;color:#999}
+footer a{color:#ddd;font-size:12px}
+footer a:hover{color:var(--red)}
+.hidden{display:none!important}
+#toast{
+  position:fixed;
+  bottom:25px;
+  right:50%;
+  transform:translateX(50%);
+  background:#171717;
+  border:1px solid var(--red);
+  padding:14px 20px;
+  border-radius:12px;
+  z-index:999;
+  display:none;
+  box-shadow:0 0 20px rgba(255,0,40,.3);
+}
+
+@media(max-width:900px){
+  .navlinks{gap:12px;font-size:12px}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .feature{grid-template-columns:1fr}
+  .heroLogo{font-size:80px}
+}
+@media(max-width:600px){
+  .nav{min-height:70px}
+  .logo h1{font-size:23px}
+  .logo small{font-size:8px;letter-spacing:3px}
+  .menuBtn{display:block}
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:70px;
+    right:3%;
+    left:3%;
+    padding:20px;
+    background:#101010;
+    border:1px solid var(--border);
+    border-radius:14px;
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .navlinks.open{display:flex}
+  .navlinks a{padding:8px}
+  .navtools .btn{padding:9px;font-size:12px}
+  .hero{min-height:auto}
+  .heroContent{
+    padding:30px 22px;
+    flex-direction:column;
+    text-align:center;
+  }
+  .heroLogo{font-size:65px}
+  .heroText h2{font-size:36px}
+  .heroText p{font-size:13px}
+  .searchBox{margin-top:15px}
+  .stats{gap:8px}
+  .stat{padding:13px}
+  .stat strong{font-size:21px}
+  .cards{gap:10px}
+  .cardBody{padding:11px}
+  .cardBody h3{font-size:13px}
+  .cardStats{font-size:10px}
+  .artistGrid{grid-template-columns:repeat(2,1fr)}
+  .sectionHead h2{font-size:17px}
+  .featureBox{padding:20px}
+  .footerContent{flex-direction:column;text-align:center}
 }
 </style>
 </head>
 
 <body>
+
 <header>
- <div class="container topbar">
-  <a href="#" class="logo">
-   <div class="crown">♛</div>
-   <div class="logo-name">DJ<span>RAVOX</span></div>
-   <small>دیجی راوکس</small>
-  </a>
+<div class="container nav">
 
-  <nav>
-   <a href="#home">خانه</a>
-   <a href="#latest">جدیدترین ریمیکس‌ها</a>
-   <a href="#artists">هنرمندان</a>
-   <a href="#publish">انتشار ریمیکس</a>
-  </nav>
+<button class="btn menuBtn" id="menuBtn">☰</button>
 
-  <div class="header-actions">
-   <a class="btn" href="#login">ورود</a>
-   <a class="btn btn-red" href="#publish">ثبت‌نام</a>
-  </div>
- </div>
+<a href="#" class="logo">
+<div class="crown">♛</div>
+<h1>DJ<span>RAVOX</span></h1>
+<small>REMIX • MUSIC • LIFE</small>
+</a>
+
+<nav class="navlinks" id="navlinks">
+<a href="#">صفحه اصلی</a>
+<a href="#remixes">ریمیکس‌ها</a>
+<a href="#artists">هنرمندان</a>
+<a href="#publish">انتشار ریمیکس</a>
+<a href="#about">درباره ما</a>
+</nav>
+
+<div class="navtools">
+<a class="btn" href="#publish">ثبت سفارش</a>
+</div>
+
+</div>
 </header>
 
-<main class="container" id="home">
+<main class="container">
 
- <section class="hero">
-  <div class="hero-content">
-   <div class="hero-label">WELCOME TO THE WORLD OF MUSIC</div>
-   <h1>دنیای ریمیکس در <span>DJRAVOX</span></h1>
-   <p>
-    جدیدترین ریمیکس‌ها را کشف کن، آنلاین گوش بده،
-    هنرمند مورد علاقه‌ات را دنبال کن و صدای خودت را منتشر کن.
-   </p>
-   <a class="btn btn-red" href="#latest">🎧 کشف ریمیکس‌ها</a>
-   <a class="btn" href="#publish">انتشار ریمیکس من</a>
-  </div>
-  <div class="hero-orb">♬</div>
- </section>
+<section class="hero">
+<div class="heroContent">
 
- <section class="stats">
-  <div class="stat">
-   <div class="stat-icon">♫</div>
-   <p>ریمیکس‌های منتشرشده</p>
-   <strong>۰</strong>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">♙</div>
-   <p>هنرمندان</p>
-   <strong>۰</strong>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">◉</div>
-   <p>تعداد پخش</p>
-   <strong>۰</strong>
-  </div>
-  <div class="stat">
-   <div class="stat-icon">⇩</div>
-   <p>تعداد دانلود</p>
-   <strong>۰</strong>
-  </div>
- </section>
+<div class="heroText">
+<div class="eyebrow">♛ دنیای حرفه‌ای ریمیکس</div>
+<h2>به دنیای <span>DJRAVOX</span><br>خوش اومدی!</h2>
+<p>
+مرجع موسیقی، ریمیکس و هنرمندان.
+اینجا صداها متفاوت شنیده می‌شوند.
+ریمیکس‌های جدید را با کیفیت بالا بشنو و دانلود کن.
+</p>
+<a class="btn primary" href="#remixes">شنیدن ریمیکس‌ها</a>
+<a class="btn" href="#publish">انتشار ریمیکس من</a>
+</div>
 
- <div class="layout">
-  <div>
+<div class="heroLogo">
+♛<br>DJ<span>RAVOX</span>
+<small>FEEL THE BEAT</small>
+</div>
 
-   <section class="section" id="latest">
-    <div class="section-head">
-     <h2>🔥 <span>جدیدترین ریمیکس‌ها</span></h2>
-     <a class="more" href="#latest">مشاهده همه ←</a>
-    </div>
+</div>
+</section>
 
-    <div class="cards">
-     <article class="remix-card">
-      <div class="cover">
-       <span class="top-tag">جدید</span>
-       <span class="art">♫</span>
-       <button class="cover-play" aria-label="پخش">▶</button>
-      </div>
-      <div class="card-info">
-       <h3>به‌زودی در DJRAVOX</h3>
-       <div class="artist">منتظر انتشار باش...</div>
-       <div class="card-meta"><span>۰ پخش</span><span>۰ دانلود</span></div>
-      </div>
-     </article>
+<div class="searchBox">
+<input id="searchInput" type="search" placeholder="جستجو در ریمیکس‌ها...">
+<button id="searchBtn">جستجو</button>
+</div>
 
-     <article class="remix-card">
-      <div class="cover blue">
-       <span class="art">♬</span>
-       <button class="cover-play" aria-label="پخش">▶</button>
-      </div>
-      <div class="card-info">
-       <h3>جای ریمیکس تو اینجاست</h3>
-       <div class="artist">هنرمند DJRAVOX</div>
-       <div class="card-meta"><span>۰ پخش</span><span>۰ دانلود</span></div>
-      </div>
-     </article>
+<section class="stats">
+<div class="stat">
+<div class="icon">♫</div>
+<strong>127+</strong>
+<span>ریمیکس منتشرشده</span>
+</div>
+<div class="stat">
+<div class="icon">▶</div>
+<strong>1.4M</strong>
+<span>پخش موسیقی</span>
+</div>
+<div class="stat">
+<div class="icon">◉</div>
+<strong>2.1M</strong>
+<span>بازدید صفحات</span>
+</div>
+<div class="stat">
+<div class="icon">⇩</div>
+<strong>248K</strong>
+<span>دانلود</span>
+</div>
+</section>
 
-     <article class="remix-card">
-      <div class="cover purple">
-       <span class="art">♫</span>
-       <button class="cover-play" aria-label="پخش">▶</button>
-      </div>
-      <div class="card-info">
-       <h3>انتشار آثار جدید</h3>
-       <div class="artist">به‌زودی</div>
-       <div class="card-meta"><span>۰ پخش</span><span>۰ دانلود</span></div>
-      </div>
-     </article>
+<section class="section" id="remixes">
+<div class="sectionHead">
+<h2><span>🔥</span> جدیدترین ریمیکس‌ها</h2>
+<a href="#remixes">مشاهده همه ←</a>
+</div>
 
-     <article class="remix-card">
-      <div class="cover gold">
-       <span class="art">♩</span>
-       <button class="cover-play" aria-label="پخش">▶</button>
-      </div>
-      <div class="card-info">
-       <h3>ریمیکس ویژه</h3>
-       <div class="artist">به‌زودی</div>
-       <div class="card-meta"><span>۰ پخش</span><span>۰ دانلود</span></div>
-      </div>
-     </article>
-    </div>
-   </section>
+<div class="cards" id="musicCards">
 
-   <section class="section" id="artists">
-    <div class="section-head">
-     <h2>👑 هنرمندان DJRAVOX</h2>
-     <span class="more">هنرمندان تأییدشده</span>
-    </div>
-    <p style="color:#aaa;font-size:13px;line-height:2">
-     به‌زودی پروفایل اختصاصی دی‌جی‌ها، نشان تأیید آبی،
-     آثار منتشرشده و لینک شبکه‌های اجتماعی هنرمندان در این بخش قرار می‌گیرد.
-    </p>
-   </section>
+<article class="musicCard" data-search="alone again remix dj ravox">
+<div class="cover">
+<div class="coverLogo">DJ<span>RAVOX</span></div>
+<button class="play" aria-label="پخش">▶</button>
+</div>
+<div class="cardBody">
+<h3>Alone Again (Remix)</h3>
+<p>DJ Ravox</p>
+<div class="cardStats">
+<span>◉ 243K</span>
+<span>⇩ 12.8K</span>
+</div>
+</div>
+</article>
 
-  </div>
+<article class="musicCard" data-search="faded dreams remix dj ravox">
+<div class="cover">
+<div class="coverLogo">DJ<span>RAVOX</span></div>
+<button class="play" aria-label="پخش">▶</button>
+</div>
+<div class="cardBody">
+<h3>Faded Dreams (Remix)</h3>
+<p>DJ Ravox</p>
+<div class="cardStats">
+<span>◉ 187K</span>
+<span>⇩ 9.6K</span>
+</div>
+</div>
+</article>
 
-  <aside>
-   <section class="side-box" id="publish">
-    <h3>🚀 انتشار ریمیکس خودت</h3>
-    <p>آهنگت رو در DJRAVOX منتشر کن و صفحه اختصاصی خودت رو داشته باش.</p>
-    <div class="price">۹۹,۰۰۰ <small>تومان</small></div>
-    <p style="text-align:center">پرداخت یک‌باره، بدون اشتراک ماهانه</p>
-    <a class="btn btn-red full" href="#login">ارسال ریمیکس خودت</a>
-    <div class="features">
-     <div class="feature"><span>✓</span> صفحه اختصاصی ریمیکس</div>
-     <div class="feature"><span>✓</span> پلیر اختصاصی</div>
-     <div class="feature"><span>✓</span> نمایش نام هنرمند</div>
-     <div class="feature"><span>✓</span> آمار بازدید و پخش</div>
-     <div class="feature"><span>✓</span> امکان دانلود آهنگ</div>
-     <div class="feature"><span>✓</span> قابلیت معرفی در گوگل</div>
-    </div>
-   </section>
+<article class="musicCard" data-search="midnight vibes remix dj ravox">
+<div class="cover">
+<div class="coverLogo">DJ<span>RAVOX</span></div>
+<button class="play" aria-label="پخش">▶</button>
+</div>
+<div class="cardBody">
+<h3>Midnight Vibes (Remix)</h3>
+<p>DJ Ravox</p>
+<div class="cardStats">
+<span>◉ 312K</span>
+<span>⇩ 15.1K</span>
+</div>
+</div>
+</article>
 
-   <section class="side-box" id="login">
-    <h3>👤 حساب کاربری</h3>
-    <p>برای انتشار ریمیکس و مدیریت آثار خودت، حساب هنرمندی بساز.</p>
-    <a class="btn full" href="#publish">ورود به حساب کاربری</a>
-    <a class="btn btn-red full" href="#publish">ساخت حساب جدید</a>
-   </section>
+<article class="musicCard" data-search="bass storm remix dj ravox">
+<div class="cover">
+<div class="coverLogo">DJ<span>RAVOX</span></div>
+<button class="play" aria-label="پخش">▶</button>
+</div>
+<div class="cardBody">
+<h3>Bass Storm (Remix)</h3>
+<p>DJ Ravox</p>
+<div class="cardStats">
+<span>◉ 210K</span>
+<span>⇩ 11.3K</span>
+</div>
+</div>
+</article>
 
-   <section class="side-box">
-    <h3>ارتباط با DJRAVOX</h3>
-    <p>برای اطلاع از جدیدترین آثار و اخبار همراه ما باش.</p>
-    <div class="social">
-     <a href="#" target="_blank">Instagram</a>
-     <a href="#" target="_blank">Telegram</a>
-    </div>
-   </section>
-  </aside>
- </div>
+</div>
+<p id="noResults" class="hidden" style="text-align:center;color:#aaa;padding:20px">
+ریمیکس موردنظر پیدا نشد.
+</p>
+</section>
+
+<section class="section" id="artists">
+<div class="sectionHead">
+<h2><span>★</span> هنرمندان</h2>
+<a href="#artists">مشاهده همه ←</a>
+</div>
+
+<div class="artistGrid">
+<div class="artist">
+<div class="artistAvatar">♛</div>
+<h3>DJ RAVOX</h3>
+<p>ریمیکس آرتیست</p>
+</div>
+<div class="artist">
+<div class="artistAvatar">♫</div>
+<h3>DJ SOROUSH</h3>
+<p>هنرمند</p>
+</div>
+<div class="artist">
+<div class="artistAvatar">♪</div>
+<h3>DJ AMIR</h3>
+<p>هنرمند</p>
+</div>
+<div class="artist">
+<div class="artistAvatar">♬</div>
+<h3>DJ MEHRAN</h3>
+<p>هنرمند</p>
+</div>
+<div class="artist">
+<div class="artistAvatar">♩</div>
+<h3>DJ PARSA</h3>
+<p>هنرمند</p>
+</div>
+</div>
+</section>
+
+<section class="section feature" id="publish">
+
+<div class="featureBox">
+<h2><span style="color:var(--red)">♛</span> انتشار حرفه‌ای ریمیکس</h2>
+<p>
+ریمیکس خودت را ثبت کن، برای انتشار آماده شو
+و به جمع هنرمندان DJRAVOX بپیوند.
+</p>
+<ul>
+<li>ساخت صفحه اختصاصی ریمیکس</li>
+<li>نمایش نام هنرمند و همکاران</li>
+<li>کاور اختصاصی و باکیفیت</li>
+<li>معرفی در پلتفرم DJRAVOX</li>
+</ul>
+<a href="#" class="btn primary" id="orderBtn">ثبت سفارش انتشار</a>
+</div>
+
+<div class="featureBox" id="about">
+<h2>درباره DJRAVOX</h2>
+<p>
+DJRAVOX فضایی برای موسیقی، ریمیکس،
+هنرمندان مستقل و صداهای تازه است.
+هدف ما ساخت یک تجربه حرفه‌ای برای شنیدن،
+معرفی و انتشار موسیقی است.
+</p>
+<div class="socials">
+<a href="#" aria-label="تلگرام">➤</a>
+<a href="#" aria-label="اینستاگرام">◎</a>
+<a href="#" aria-label="یوتیوب">▶</a>
+</div>
+</div>
+
+</section>
 
 </main>
 
 <footer>
- <div class="container">
-  <strong>♛ DJRAVOX</strong>
-  <p>دیجی راوکس | دنیای ریمیکس و موسیقی</p>
-  <p style="margin-top:12px">© 2026 DJRAVOX - All Rights Reserved</p>
- </div>
+<div class="container footerContent">
+<a href="#" class="logo">
+<div class="crown">♛</div>
+<h1>DJ<span>RAVOX</span></h1>
+<small>REMIX • MUSIC • LIFE</small>
+</a>
+<p>© 2026 DJRAVOX — تمام حقوق محفوظ است.</p>
+<div>
+<a href="#about">درباره ما</a> |
+<a href="#publish">ثبت سفارش</a> |
+<a href="#">قوانین</a>
+</div>
+</div>
 </footer>
 
+<div id="toast"></div>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navlinks=document.getElementById('navlinks');
+menuBtn.addEventListener('click',()=>{
+  navlinks.classList.toggle('open');
+});
+
+navlinks.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click',()=>{
+    navlinks.classList.remove('open');
+  });
+});
+
+const searchInput=document.getElementById('searchInput');
+const cards=document.querySelectorAll('.musicCard');
+const noResults=document.getElementById('noResults');
+
+function searchMusic(){
+  const q=searchInput.value.trim().toLowerCase();
+  let count=0;
+  cards.forEach(card=>{
+    const text=card.dataset.search.toLowerCase();
+    const visible=text.includes(q);
+    card.classList.toggle('hidden',!visible);
+    if(visible)count++;
+  });
+  noResults.classList.toggle('hidden',count!==0);
+}
+document.getElementById('searchBtn').addEventListener('click',searchMusic);
+searchInput.addEventListener('input',searchMusic);
+
+let playing=null;
+document.querySelectorAll('.play').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(playing===btn){
+      btn.textContent='▶';
+      playing=null;
+      showToast('پخش نمایشی متوقف شد');
+      return;
+    }
+    document.querySelectorAll('.play').forEach(b=>b.textContent='▶');
+    btn.textContent='Ⅱ';
+    playing=btn;
+    showToast('پلیر واقعی در مرحله بعد اضافه می‌شود');
+  });
+});
+
+document.getElementById('orderBtn').addEventListener('click',e=>{
+  e.preventDefault();
+  showToast('بخش ثبت سفارش در مرحله بعد ساخته می‌شود');
+});
+
+function showToast(msg){
+  const toast=document.getElementById('toast');
+  toast.textContent=msg;
+  toast.style.display='block';
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>{
+    toast.style.display='none';
+  },2500);
+}
+</script>
+
 </body>
-                                </html>
-  
+</html>
