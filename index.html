@@ -1,459 +1,79 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DJRAVOX | مرجع ریمیکس و موزیک</title>
-<meta name="description" content="مرجع تخصصی ریمیکس و موزیک، دانلود جدیدترین ریمیکس ها">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<meta name="theme-color" content="#090909">
+<title>DJ RAVOX | ریمیکس‌های جدید</title>
 <style>
+:root{--red:#e50920;--bg:#090909;--panel:#151515;--muted:#aaa;--white:#f7f7f7}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#050505;color:#f5f5f5;font-family:Vazirmatn,Tahoma,sans-serif}
-a{text-decoration:none;color:inherit}
-button,input{font-family:inherit}
-img{display:block;width:100%;height:100%;object-fit:cover}
-:root{--red:#f10b16;--border:#541414;--panel:#0b0b0b}
-.container{width:100%;max-width:1600px;margin:auto}
-
-/* TOP */
-.top{
- height:52px;padding:0 20px;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid #6b1414;
- background:linear-gradient(90deg,#050505,#170606,#050505);
-}
-.top-right{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700}
-.wave{font-size:30px;color:#ff1010;letter-spacing:-5px}
-.top-left{font-size:13px;font-weight:700}
-
-/* MENU */
-.menu{
- display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
- border-bottom:1px solid #451313;background:#090909;
- padding:5px 10px;gap:4px;
-}
-.menu a{
- padding:11px 17px;border-radius:10px;font-size:13px;font-weight:700;
- transition:.2s;white-space:nowrap;
-}
-.menu a:hover,.menu a.active{background:#e50914;box-shadow:0 0 15px #e5091440}
-
-/* HERO */
-.hero{
- min-height:340px;position:relative;overflow:hidden;
- background:
- linear-gradient(90deg,#00000010,#00000055,#000000d9),
- url('https://images.unsplash.com/photo-1571266028243-d220c9b3b0f8?auto=format&fit=crop&w=2000&q=85');
- background-position:center 45%;background-size:cover;
- border-bottom:2px solid #9b1111;
-}
-.hero:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#050505 0%,transparent 25%,transparent 80%,#05050570);
- pointer-events:none;
-}
-.hero-inner{
- position:relative;z-index:2;min-height:340px;
- display:flex;align-items:center;justify-content:center;
- padding:25px;
-}
-.hero-content{text-align:center;width:100%;max-width:900px}
-.crown{color:red;font-size:45px;margin-bottom:-15px}
-.logo{
- font-family:Arial,sans-serif;font-style:italic;font-weight:900;
- font-size:clamp(60px,10vw,130px);letter-spacing:-6px;
- direction:ltr;line-height:1.15;text-shadow:0 0 25px #ff000035;
-}
-.logo .white{color:white}
-.logo .red{color:#f20}
-.hero h1{font-size:clamp(20px,3vw,34px);font-weight:900;margin:5px 0}
-.hero-sub{font-size:clamp(13px,2vw,20px);color:#ddd;margin-top:12px}
-.hero-sub span{color:#ff2929;font-weight:800}
-
-/* SEARCH */
-.search-area{position:relative;z-index:5;margin-top:-30px;padding:0 15px}
-.search{
- max-width:750px;margin:auto;height:52px;
- display:flex;align-items:center;gap:10px;
- background:#080808;border:2px solid #b20e16;border-radius:40px;
- box-shadow:0 0 15px #c00a0a30;padding:0 18px;
-}
-.search button{background:none;border:0;color:white;font-size:22px}
-.search input{flex:1;background:none;border:0;outline:0;color:white;font-size:14px}
-.search input::placeholder{color:#888}
-
-/* PAGE LAYOUT */
-.layout{
- display:grid;grid-template-columns:minmax(0,1fr) 235px;
- gap:13px;padding:0 14px;margin:15px auto;
- max-width:1600px;width:100%;
-}
-.main{min-width:0}
-.section{
- background:linear-gradient(145deg,#0c0c0c,#070707);
- border:1px solid #511313;border-radius:15px;padding:13px;
- margin-bottom:13px;box-shadow:0 0 12px #f0000008;
-}
-.section-header{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;margin-bottom:12px;
-}
-.section-header h2{margin:0;font-size:19px;font-weight:900}
-.red-icon{color:red}
-.see-all{
- background:linear-gradient(135deg,#ed1717,#b60000);
- color:white;padding:8px 13px;border-radius:9px;
- font-size:12px;font-weight:800;white-space:nowrap;
-}
-
-/* MUSIC */
-.music-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
-.music-card{
- overflow:hidden;border:1px solid #511616;border-radius:12px;
- background:#080808;transition:.2s;
-}
-.music-card:hover{border-color:red;transform:translateY(-3px);box-shadow:0 0 12px #ff000020}
-.cover{aspect-ratio:3/3.35;position:relative;overflow:hidden}
-.cover img{transition:.3s}
-.music-card:hover .cover img{transform:scale(1.04)}
-.play{
- width:49px;height:49px;position:absolute;left:50%;top:50%;
- transform:translate(-50%,-50%);border-radius:50%;
- border:2px solid white;background:#0009;
- display:flex;align-items:center;justify-content:center;font-size:20px;
-}
-.music-info{text-align:center;padding:9px 5px 11px}
-.music-info h3{margin:0;font-size:13px;font-weight:800}
-.artist-label{font-size:12px;color:#aaa;margin-top:4px;direction:ltr}
-.stats{display:flex;justify-content:space-around;color:#bbb;font-size:11px;margin-top:9px}
-
-/* REMIXER */
-.remixer-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.remixer{
- position:relative;overflow:hidden;border:1px solid #641616;
- border-radius:12px;background:#090909;
-}
-.remixer img{aspect-ratio:3/3.3;transition:.3s}
-.remixer:hover img{transform:scale(1.04)}
-.remixer-name{
- position:absolute;bottom:0;left:0;right:0;
- text-align:center;padding:20px 4px 10px;
- background:linear-gradient(transparent,#000);
- font-size:14px;font-weight:900;direction:ltr;
-}
-
-/* SIDEBAR */
-.sidebar{min-width:0}
-.side-section{
- background:#0a0a0a;border:1px solid #571414;border-radius:14px;
- padding:10px;margin-bottom:12px;
-}
-.side-title{text-align:center;font-size:16px;font-weight:900;margin:7px 0 12px}
-.quick-link{
- display:flex;align-items:center;justify-content:space-between;
- padding:10px;border-radius:9px;margin-bottom:5px;
- background:linear-gradient(145deg,#1c1c1c,#101010);
- border:1px solid #282828;font-size:13px;font-weight:700;
- transition:.2s;
-}
-.quick-link:hover{border-color:#e11;background:#200808}
-.quick-icon{font-size:19px}
-.social{
- display:flex;align-items:center;gap:12px;
- border-radius:12px;padding:10px;margin-bottom:8px;font-weight:800;
- font-size:13px;
-}
-.social small{display:block;font-weight:400;margin-top:3px}
-.telegram{background:linear-gradient(110deg,#159bd9,#0758a0)}
-.instagram{background:linear-gradient(110deg,#ffb000,#e8007c,#7412b7)}
-.social-icon{font-size:30px}
-.upload{text-align:center}
-.upload-icon{font-size:43px;color:#ff1616}
-.upload h3{font-size:17px;margin:5px 0}
-.upload p{font-size:12px;color:#ccc;line-height:2}
-.upload button{
- width:100%;border:0;background:#ed1010;color:white;
- border-radius:9px;padding:10px;font-weight:900;
-}
-
-/* FOOTER */
-.footer{
- background:#080808;border-top:3px solid red;margin-top:20px;padding:22px 18px 0;
-}
-.footer-grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- max-width:1500px;margin:auto;text-align:center;
-}
-.footer-col{padding:10px 20px;border-left:1px solid #333}
-.footer-col:last-child{border:0}
-.footer h3{font-size:15px}
-.footer p{font-size:12px;color:#bbb;line-height:2}
-.footer-logo{font-size:40px;font-weight:900;font-style:italic;direction:ltr}
-.footer-logo span{color:red}
-.footer-social{font-size:35px}
-.footer-bottom{
- border-top:1px solid #631313;margin-top:18px;padding:12px 10px;
- display:flex;justify-content:space-between;gap:10px;
- color:#aaa;font-size:12px;
-}
-
-/* MOBILE */
-@media(max-width:900px){
- .layout{grid-template-columns:minmax(0,1fr) 220px}
- .menu{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}
- .menu a{padding:9px 12px;font-size:12px}
-}
-@media(max-width:680px){
- .layout{display:flex;flex-direction:column;padding:0 8px}
- .main{width:100%}
- .sidebar{width:100%}
- .hero,.hero-inner{min-height:240px}
- .logo{font-size:65px;letter-spacing:-4px}
- .hero h1{font-size:20px}
- .hero-sub{font-size:13px}
- .top{padding:0 10px}
- .top-right{font-size:11px;gap:8px}
- .top-left{font-size:11px}
- .menu a{font-size:11px;padding:9px}
- .section{padding:9px}
- .section-header h2{font-size:15px}
- .see-all{font-size:11px;padding:7px 9px}
- .music-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .remixer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .music-info h3{font-size:12px}
- .stats{font-size:10px}
- .sidebar{display:flex;flex-direction:column}
- .footer-grid{grid-template-columns:1fr}
- .footer-col{border-left:0;border-bottom:1px solid #333}
- .footer-bottom{flex-direction:column;text-align:center}
-}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+header{background:#050505;border-bottom:2px solid var(--red);position:sticky;top:0;z-index:5}
+.wrap{width:min(1120px,94%);margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;color:#fff}.logo span{color:var(--red)}
+nav{display:flex;gap:16px;flex-wrap:wrap;color:#ddd;font-size:14px}
+nav a:hover{color:var(--red)}
+.hero{padding:42px 18px;text-align:center;background:radial-gradient(ellipse at center,#300009 0,#100000 42%,#090909 75%);border-bottom:1px solid #252525}
+.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 8px;font-weight:900}.hero h1 span{color:var(--red)}
+.hero p{color:#bbb;margin:0 auto 20px;max-width:680px}
+.btn{display:inline-block;border:0;border-radius:8px;padding:10px 18px;background:var(--red);color:#fff;font-weight:bold;cursor:pointer}
+.btn.secondary{background:#242424;border:1px solid #444}
+.search{width:min(620px,100%);display:flex;margin:20px auto 0;gap:8px}
+.search input{flex:1;min-width:0;padding:12px;border:1px solid #333;background:#171717;color:#fff;border-radius:8px;font-size:15px}
+section{padding:28px 0}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
+.section-title h2{margin:0;font-size:21px;border-right:4px solid var(--red);padding-right:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid #292929;border-radius:12px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:#8b101b}
+.cover{height:170px;background:linear-gradient(135deg,#33000a,#181818 65%,#080808);display:flex;align-items:center;justify-content:center;color:#e22;font-size:36px;font-weight:900}
+.cardbody{padding:14px}.cardbody h3{margin:0 0 4px;font-size:17px}.meta{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.actions a{font-size:13px}
+.artists{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.artist{background:#151515;border:1px solid #292929;border-radius:10px;padding:15px;text-align:center}
+.avatar{width:62px;height:62px;border-radius:50%;background:#2b0509;border:2px solid var(--red);display:grid;place-items:center;margin:0 auto 8px;font-size:24px}
+.check{color:#1599ff;font-weight:bold}.owner{color:var(--red);font-size:12px;font-weight:bold}
+.cta{background:linear-gradient(100deg,#310009,#151515);border:1px solid #66101a;border-radius:14px;padding:25px;text-align:center}
+.cta h2{margin-top:0}
+footer{border-top:1px solid #333;color:#aaa;padding:22px 0;text-align:center;font-size:13px}
+.notice{color:#aaa;font-size:12px;margin-top:10px}
+@media(max-width:600px){.top{justify-content:center}.logo{width:100%;text-align:center}nav{justify-content:center}.hero{padding:30px 12px}.cover{height:145px}}
 </style>
 </head>
-
 <body>
-
-<!-- نوار بالایی -->
-<div class="top">
- <div class="top-right">
-  <span class="wave">〽〽</span>
-  <span>به بزرگترین مرجع ریمیکس و موزیک خوش آمدید!</span>
- </div>
- <a href="#" class="top-left">👤 ورود / ثبت نام</a>
+<header><div class="wrap top">
+<a class="logo" href="#">DJ <span>RAVOX</span></a>
+<nav><a href="#home">خانه</a><a href="#remixes">ریمیکس‌ها</a><a href="#artists">هنرمندان</a><a href="#upload">ارسال ریمیکس</a></nav>
+</div></header>
+<main id="home">
+<div class="hero">
+<h1>دنیای ریمیکس با <span>DJ RAVOX</span></h1>
+<p>جدیدترین ریمیکس‌ها، آثار هنرمندان و موسیقی‌های مورد علاقه‌ات</p>
+<a class="btn" href="#remixes">شنیدن ریمیکس‌ها</a>
+<div class="search"><input id="searchBox" type="search" placeholder="جستجوی نام ریمیکس یا هنرمند..."><button class="btn" onclick="searchRemixes()">جستجو</button></div>
 </div>
-
-<!-- منو -->
-<nav class="menu">
- <a href="#" class="active">🏠 خانه</a>
- <a href="#songs">🎵 آهنگ‌ها</a>
- <a href="#remixers">🎧 ریمیکسرها</a>
- <a href="#upload">⭐ سفارش انتشار ریمیکس</a>
- <a href="#ads">📢 تبلیغات</a>
- <a href="#about">ℹ️ درباره ما</a>
- <a href="#contact">✉️ تماس با ما</a>
-</nav>
-
-<!-- بنر -->
-<section class="hero">
- <div class="hero-inner">
-  <div class="hero-content">
-   <div class="crown">♛</div>
-   <div class="logo"><span class="white">DJ</span><span class="red">RAVOX</span></div>
-   <h1>مرجع تخصصی ریمیکس و موزیک</h1>
-   <div class="hero-sub">دانلود <span>با کیفیت</span> | <span>پخش آنلاین</span> | جدیدترین ریمیکس‌ها</div>
-  </div>
- </div>
+<section class="wrap" id="remixes">
+<div class="section-title"><h2>ریمیکس‌های منتخب</h2></div>
+<div class="cards" id="remixCards">
+<article class="card remix"><div class="cover">RAVOX</div><div class="cardbody"><h3>ریمیکس نمونه شماره ۱</h3><div class="meta">DJ RAVOX · ریمیکس</div><p class="notice">به‌زودی آثار منتشرشده در این بخش نمایش داده می‌شوند.</p></div></article>
+<article class="card remix"><div class="cover">DJ</div><div class="cardbody"><h3>ریمیکس نمونه شماره ۲</h3><div class="meta">هنرمند · ریمیکس</div><p class="notice">این کارت نمونه طراحی سایت است.</p></div></article>
+<article class="card remix"><div class="cover">♫</div><div class="cardbody"><h3>ریمیکس نمونه شماره ۳</h3><div class="meta">هنرمند · ریمیکس</div><p class="notice">این کارت نمونه طراحی سایت است.</p></div></article>
+</div>
 </section>
-
-<!-- جستجو -->
-<div class="search-area">
- <div class="search">
-  <button type="button" aria-label="جستجو">⌕</button>
-  <input type="search" id="search" placeholder="جستجو در آهنگ‌ها و ریمیکس‌ها...">
- </div>
-</div>
-
-<div class="layout">
-
- <main class="main">
-
-  <!-- جدیدترین ریمیکس -->
-  <section class="section" id="songs">
-   <div class="section-header">
-    <h2>🔥 جدیدترین ریمیکس‌ها</h2>
-    <a class="see-all" href="#songs">❯ مشاهده همه</a>
-   </div>
-
-   <div class="music-grid">
-
-    <article class="music-card searchable">
-     <div class="cover">
-      <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=85" alt="ریمیکس عاشقانه">
-      <span class="play">▶</span>
-     </div>
-     <div class="music-info">
-      <h3>ریمیکس عاشقانه Top</h3>
-      <div class="artist-label">DJRAVOX</div>
-      <div class="stats"><span>🎧 12.5K</span><span>⬇ 3.2K</span></div>
-     </div>
-    </article>
-
-    <article class="music-card searchable">
-     <div class="cover">
-      <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=600&q=85" alt="ریمیکس دنس">
-      <span class="play">▶</span>
-     </div>
-     <div class="music-info">
-      <h3>ریمیکس دنس جدید</h3>
-      <div class="artist-label">DJRAVOX</div>
-      <div class="stats"><span>🎧 28.7K</span><span>⬇ 6.8K</span></div>
-     </div>
-    </article>
-
-    <article class="music-card searchable">
-     <div class="cover">
-      <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=600&q=85" alt="ریمیکس جدید">
-      <span class="play">▶</span>
-     </div>
-     <div class="music-info">
-      <h3>ریمیکس آهنگ جدید</h3>
-      <div class="artist-label">DJRAVOX</div>
-      <div class="stats"><span>🎧 41.2K</span><span>⬇ 9.1K</span></div>
-     </div>
-    </article>
-
-    <article class="music-card searchable">
-     <div class="cover">
-      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=600&q=85" alt="ریمیکس غمگین">
-      <span class="play">▶</span>
-     </div>
-     <div class="music-info">
-      <h3>ریمیکس غمگین</h3>
-      <div class="artist-label">DJRAVOX</div>
-      <div class="stats"><span>🎧 37.6K</span><span>⬇ 7.4K</span></div>
-     </div>
-    </article>
-
-   </div>
-  </section>
-
-  <!-- ریمیکسر های معروف -->
-  <section class="section" id="remixers">
-   <div class="section-header">
-    <h2>⭐ ریمیکسر های معروف</h2>
-    <a class="see-all" href="#remixers">❯ مشاهده همه</a>
-   </div>
-
-   <div class="remixer-grid">
-
-    <a class="remixer searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=600&q=85" alt="DJ SOROUSH">
-     <div class="remixer-name">DJ SOROUSH</div>
-    </a>
-
-    <a class="remixer searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=85" alt="DJ AMIR">
-     <div class="remixer-name">DJ AMIR</div>
-    </a>
-
-    <a class="remixer searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=85" alt="DJ MEHRAN">
-     <div class="remixer-name">DJ MEHRAN</div>
-    </a>
-
-    <a class="remixer searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=85" alt="DJ ALI">
-     <div class="remixer-name">DJ ALI</div>
-    </a>
-
-    <a class="remixer searchable" href="#">
-     <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=600&q=85" alt="DJ PARSA">
-     <div class="remixer-name">DJ PARSA</div>
-    </a>
-
-   </div>
-  </section>
-
- </main>
-
- <!-- ستون کناری -->
- <aside class="sidebar">
-
-  <section class="side-section">
-   <div class="side-title">⚡ دسترسی سریع</div>
-   <a class="quick-link" href="#songs"><span>دانلود آهنگ‌ها</span><span class="quick-icon">🎵</span></a>
-   <a class="quick-link" href="#songs"><span>دانلود ریمیکس</span><span class="quick-icon">🎧</span></a>
-   <a class="quick-link" href="#remixers"><span>ریمیکسر های معروف</span><span class="quick-icon">⭐</span></a>
-   <a class="quick-link" href="#upload"><span>سفارش انتشار ریمیکس</span><span class="quick-icon">☁️</span></a>
-   <a class="quick-link" href="#ads"><span>تبلیغات در سایت</span><span class="quick-icon">📢</span></a>
-   <a class="quick-link" href="#admin"><span>پنل مدیریت</span><span class="quick-icon">⚙️</span></a>
-  </section>
-
-  <a class="social telegram" href="https://t.me/">
-   <span class="social-icon">✈️</span>
-   <span>کانال تلگرام<small>Join Channel</small></span>
-  </a>
-
-  <a class="social instagram" href="https://instagram.com/">
-   <span class="social-icon">📸</span>
-   <span>صفحه اینستاگرام<small>Follow Us</small></span>
-  </a>
-
-  <section class="side-section upload" id="upload">
-   <div class="upload-icon">☁️</div>
-   <h3>ارسال ریمیکس خودت</h3>
-   <p>می‌خواهی ریمیکس خودت رو در سایت منتشر کنی؟ همین حالا برای ثبت درخواست اقدام کن!</p>
-   <button onclick="alert('بخش ثبت سفارش در نسخه بعدی فعال خواهد شد')">❯ ثبت سفارش انتشار</button>
-  </section>
-
- </aside>
-
-</div>
-
-<!-- فوتر -->
-<footer class="footer">
- <div class="footer-grid">
-
-  <div class="footer-col" id="about">
-   <h3>درباره DJRAVOX</h3>
-   <p>DJRAVOX مرجع ریمیکس و موزیک ایران، با هدف حمایت از ریمیکسرها و علاقه‌مندان موسیقی.</p>
-   <a class="see-all" href="#about">بیشتر بخوانید ❯</a>
-  </div>
-
-  <div class="footer-col">
-   <h3>اطلاعات سایت</h3>
-   <p>🎵 تعداد آهنگ‌ها: 1,250+</p>
-   <p>⬇ تعداد دانلودها: 568K+</p>
-   <p>👁 تعداد بازدید: 2.3M+</p>
-  </div>
-
-  <div class="footer-col" id="contact">
-   <h3>ما را دنبال کنید</h3>
-   <div class="footer-social">
-    <a href="https://t.me/">✈️</a>
-    <a href="https://instagram.com/">📸</a>
-   </div>
-  </div>
-
- </div>
-
- <div class="footer-bottom">
-  <span>❤️ تمام حقوق محفوظ است - 2026 - DJRAVOX</span>
-  <span>با DJRAVOX همیشه به‌روز باش! 〽</span>
- </div>
-</footer>
-
+<section class="wrap" id="artists">
+<div class="section-title"><h2>هنرمندان</h2></div>
+<div class="artists"><div class="artist"><div class="avatar">DJ</div><strong>DJ RAVOX <span class="check">✓</span></strong><div class="owner">مالک (OWNER)</div></div><div class="artist"><div class="avatar">♫</div><strong>هنرمندان سایت</strong><div class="meta">نمایش هنرمندان</div></div></div>
+</section>
+<section class="wrap" id="upload"><div class="cta"><h2>هنرمندی؟ ریمیکس خودت رو منتشر کن!</h2><p>برای ساخت حساب و ورود به پنل هنرمندان، بخش ثبت‌نام به‌زودی فعال می‌شود.</p><a class="btn" href="#upload">پنل هنرمندان (به‌زودی)</a></div></section>
+</main>
+<footer><div class="wrap">© DJ RAVOX — تمامی حقوق محفوظ است.</div></footer>
 <script>
-const input=document.getElementById('search');
-input.addEventListener('input',()=>{
- const q=input.value.trim().toLowerCase();
- document.querySelectorAll('.searchable').forEach(el=>{
-  el.style.display=el.textContent.toLowerCase().includes(q)?'':'none';
- });
-});
+function searchRemixes(){const q=document.getElementById('searchBox').value.trim().toLowerCase();document.querySelectorAll('.remix').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(q)?'':'none'})}
+document.getElementById('searchBox').addEventListener('keydown',e=>{if(e.key==='Enter')searchRemixes()});
 </script>
-
 </body>
  </html>
- 
+         
